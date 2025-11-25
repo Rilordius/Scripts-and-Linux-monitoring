@@ -2,26 +2,24 @@
 
 function create_folder_name {
     curr_date=$(date +"%d%m%y")
-    local folder_num="$1"
+    folder_num="$1"
 
-    if [ ${#folder_letters} -lt 4 ]; then
-        min_length_folder=4
-    else
-        min_length_folder=${#folder_letters}
+    first_letter_folder="${folder_letters:0:1}"
+    
+    folder_name_part=""
+    while [ ${#folder_name_part} -lt 3 ]; do
+        folder_name_part="${folder_name_part}${first_letter_folder}"
+    done
+
+    if [ ${#folder_letters} -gt 1 ]; then
+        folder_name_part="${folder_name_part}${folder_letters:1}"
     fi
 
-    folder_name_part=""
-    while [ ${#folder_name_part} -lt $min_length_folder ]; do
-        folder_name_part="${folder_name_part}${folder_letters}"
-    done
-
-    folder_name_part="${folder_name_part:0:$min_length_folder}"
-
-    local unique_folder=""
+    unique_folder=""
     for ((j=0; j<folder_num; j++)); do
-        unique_folder="${unique_folder}${folder_letters}"
+        local char_index=$((j % ${#folder_letters}))
+        unique_folder="${unique_folder}${folder_letters:$char_index:1}"
     done
-    unique_folder="${unique_folder:0:folder_num}"
 
     echo "${folder_name_part}${unique_folder}_${curr_date}"
 }
@@ -30,26 +28,24 @@ function create_file_name {
     file_name_part=$(echo "$file_letters" | cut -d. -f1)
     file_extension_part=$(echo "$file_letters" | cut -d. -f2)
     current_date=$(date +"%d%m%y")
-    local file_num="$1"
+    file_num="$1"
 
-    if [ ${#file_name_part} -lt 4 ]; then
-        min_length_file=4
-    else
-        min_length_file=${#file_name_part}
-    fi
+    first_letter_file="${file_name_part:0:1}"
 
     file_base_name=""
-    while [ ${#file_base_name} -lt $min_length_file ]; do
-        file_base_name="${file_base_name}${file_name_part}"
+    while [ ${#file_base_name} -lt 3 ]; do
+        file_base_name="${file_base_name}${first_letter_file}"
     done
-    file_base_name="${file_base_name:0:$min_length_file}"
+    
+    if [ ${#file_name_part} -gt 1 ]; then
+        file_base_name="${file_base_name}${file_name_part:1}"
+    fi
 
-    local unique_file=""
+    unique_file=""
     for ((j=0; j<file_num; j++)); do
-        unique_file="${unique_file}${file_name_part}"
+        local char_index=$((j % ${#file_name_part}))
+        unique_file="${unique_file}${file_name_part:$char_index:1}"
     done
-    unique_file="${unique_file:0:file_num}"
-
 
     echo "${file_base_name}${unique_file}_${current_date}.${file_extension_part}"
 }
