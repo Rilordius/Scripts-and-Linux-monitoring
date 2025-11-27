@@ -49,7 +49,7 @@ create_logs () {
             agent=${agents[$RANDOM % ${#agents[@]} ]}
             url=${urls[$RANDOM % ${#urls[@]} ]}
 
-            echo "$sortable_time | $ip - [$date] - \"$method $url HTTP/1.1\" - $response_code - \"$agent\"" >> $sort_file
+            echo "$sortable_time |$ip - [$date] - \"$method $url HTTP/1.1\" - $response_code - \"$agent\"" >> $sort_file
         done
         sort $sort_file | cut -d'|' -f2- > $i.log
         rm $sort_file
